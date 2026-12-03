@@ -17,5 +17,5 @@ repository-code: "https://github.com/vsanker21/ad-gamma-digital-twin-jne"
 url: "https://github.com/vsanker21/ad-gamma-digital-twin-jne/releases/tag/v3.0.0"
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.22746384
+    value: 10.5281/zenodo.24764791
     description: Zenodo concept DOI (resolves to latest published version)

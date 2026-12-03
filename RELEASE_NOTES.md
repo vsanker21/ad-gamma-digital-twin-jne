@@ -17,5 +17,5 @@ This release is the **active** public package and contains only current files/re
 
 ## Links
 - GitHub release: https://github.com/vsanker21/ad-gamma-digital-twin-jne/releases/tag/v3.0.0
-- Zenodo concept DOI: https://doi.org/10.5281/zenodo.22746384
+- Zenodo concept DOI: https://doi.org/10.5281/zenodo.24764791 (concept https://doi.org/10.5281/zenodo.22746384)
 - Prior Zenodo version DOI v2.0.0: https://doi.org/10.5281/zenodo.24570086
