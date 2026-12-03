@@ -1,0 +1,15 @@
+parameter,healthy_value,ad_value,change_percent
+n_cortical_neurons,96557.0,96557.0,0.0
+n_hippocampal_neurons,65514.0,65514.0,0.0
+n_pv_interneurons,12947.0,12947.0,0.0
+perforant_path_weight,1.0,0.75,-25.0
+cortical_excitatory_weight,1.0,1.0,0.0
+pv_inhibitory_weight,1.0,0.7,-30.000000000000004
+excitation_strength,1.0,1.15,14.999999999999991
+inhibition_strength,1.0,0.85,-15.000000000000002
+ei_ratio,4.0,1.352941176470588,-66.1764705882353
+gamma_peak_frequency,50.765077957567996,39.483949522552884,-22.222222222222225
+gamma_power,1.0,0.6,-40.0
+hippo_cortex_coherence,0.054894913336286016,0.03568169366858591,-35.0
+cortical_to_hippo_connectivity,0.3,0.24,-20.0
+local_recurrent_connectivity,0.2,0.2,0.0

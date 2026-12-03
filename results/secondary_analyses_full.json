@@ -1,0 +1,106 @@
+{
+  "random_seed": 42,
+  "iaccarino": {
+    "n": 18,
+    "fractional_reduction_definition": "max(0, (dark_baseline_mean - concentration) / dark_baseline_mean); negative fractional reductions truncated to zero so animals at or above baseline contribute 0 while retaining distinct raw concentrations",
+    "dark_baseline_handling_in_bootstrap": "Dark 1 h VC baseline mean is a fixed cohort constant and is not re-estimated within bootstrap resamples of animal rows",
+    "bootstrap": {
+      "n_bootstrap": 10000,
+      "interval_method": "percentile",
+      "alpha": 0.05
+    },
+    "permutation": {
+      "n_permutations": 100000
+    },
+    "spearman_mismatch_vs_fractional_reduction": {
+      "rho": -0.7684945049531104,
+      "p_asymptotic": 0.00019466554362122695,
+      "p_permutation": 0.0003199968000319997,
+      "bootstrap_95CI": [
+        -0.901137976867107,
+        -0.4001253440537881
+      ],
+      "method": "percentile bootstrap of paired animal rows",
+      "n_bootstrap": 10000,
+      "alpha": 0.05,
+      "random_seed": 42,
+      "dark_baseline_handling": "fractional reduction uses a fixed Dark 1 h VC baseline mean; baseline is not recomputed inside resamples"
+    },
+    "spearman_mismatch_vs_raw_concentration": {
+      "rho": 0.6888838439194399,
+      "p_asymptotic": 0.0015680577140614607,
+      "p_permutation": 0.002239977600223998,
+      "bootstrap_95CI": [
+        0.24267031989138624,
+        0.8825379283246636
+      ]
+    },
+    "mannwhitney_40_vs_20_80": {
+      "U": 72.0,
+      "p": 0.0005031118117304816,
+      "close_n": 6,
+      "far_n": 12,
+      "close_mean": 0.5795809906184298,
+      "far_mean": 0.03605382910451952
+    }
+  },
+  "etter_descriptive_only": {
+    "n_complete_10_40_80": 7,
+    "mouse_ids": [
+      "Etter_177",
+      "Etter_236",
+      "Etter_238",
+      "Etter_255",
+      "Etter_333",
+      "Etter_334",
+      "Etter_354"
+    ],
+    "stimulation_site": "medial septal parvalbumin (MS PV) neurons",
+    "recording": "hippocampal local field potential",
+    "source": "Etter et al., Nat Commun 10:5322 (2019); PMC6876640",
+    "model": "PV-Cre;J20 as in Etter et al., 2019",
+    "preferred_frequency_hz_by_mouse": [
+      40.0,
+      10.0,
+      40.0,
+      10.0,
+      40.0,
+      10.0,
+      10.0
+    ],
+    "stim_baseline_ratios_by_frequency": {
+      "10hz": [
+        8.82,
+        16.2,
+        9.4,
+        4.92,
+        2.29,
+        5.97,
+        10.8
+      ],
+      "40hz": [
+        8.86,
+        12.5,
+        9.92,
+        3.44,
+        14.9,
+        2.28,
+        5.28
+      ],
+      "80hz": [
+        3.46,
+        4.37,
+        8.63,
+        1.32,
+        4.77,
+        1.48,
+        1.38
+      ]
+    },
+    "n_with_preferred_40hz": 3,
+    "n_with_preferred_10hz": 4,
+    "n_with_preferred_80hz": 0,
+    "note": "Preferred stimulation frequency among {10,40,80} Hz is defined using the same stim/baseline ratios that include the 40 Hz measurement. That mathematical dependence precludes treating preferred-frequency mismatch versus the 40 Hz ratio as an independent test of a frequency-matching hypothesis. Values are retained for description only; no correlation is reported as a hypothesis test.",
+    "relationship_to_modeled_circuit": "Etter stimulates medial septal PV neurons and records hippocampal LFP; the present model applies pulsed PV drive in a cortical\u2013hippocampal abstraction. The sites are related at the level of PV-targeted periodic drive but are not identical circuits."
+  }
+}

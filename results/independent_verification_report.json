@@ -1,0 +1,16 @@
+{
+  "etter_transcription_exact_match": true,
+  "etter_mismatches": [],
+  "product_a_equal_usable_hz": 42.0,
+  "product_a_gc_only_hz": 28.0,
+  "product_b": {
+    "n_frequencies": 13,
+    "frequency_step_hz": 5,
+    "duration_ms": 1000.0,
+    "optimum_frequency_hz": 40.0,
+    "optimum_hippocampal_gamma_power": 1381.189232145392,
+    "csv": "G:\\Alzheimers Dementia - Digital Twin\\Journal of Computational Neuroscience\\modeling_materials\\results\\productB_brian2_power_sweep_5hz.csv",
+    "note": "Independent re-run of Product B Brian2 power-only sweep from packaged source."
+  },
+  "product_b_error": null
+}

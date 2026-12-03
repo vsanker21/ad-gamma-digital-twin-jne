@@ -1,0 +1,250 @@
+{
+  "source": "Allen Visual Behavior \u2013 Neuropixels (manifest v0.5.0)",
+  "unit_table": "G:\\Alzheimers Dementia - Digital Twin\\datasets\\allen_neuropixels\\units.csv",
+  "lfp_access": "remfile streamed probe_*_lfp.nwb from project manifest S3 URLs",
+  "gamma_band_hz": [
+    30.0,
+    80.0
+  ],
+  "lfp_window_sec": 60.0,
+  "lfp_sampling_rate_hz": 2500.0,
+  "pv_waveform_duration_max_ms": 0.4,
+  "n_lfp_probes_requested": 8,
+  "unit_circuit_stats": {
+    "n_cortical_neurons": 96557,
+    "n_hippocampal_neurons": 65514,
+    "n_pv_interneurons": 12947,
+    "pv_fraction_of_hippocampal": 0.19762188234575817,
+    "mean_hippocampal_firing_rate_hz": 5.806895256497237,
+    "mean_cortical_firing_rate_hz": 4.094101000111199,
+    "mean_pv_firing_rate_hz": 10.860443089920848,
+    "session_mean_rate_correlation_hippo_vis": 0.15438454537842214,
+    "n_sessions_rate_correlation": 146,
+    "n_good_units_total": 262177
+  },
+  "lfp_summary": {
+    "peak_frequency": 50.765077957567996,
+    "power": 1.0,
+    "coherence_hippo_cortex": 0.054894913336286016,
+    "relative_gamma_power_mean": 0.11672218533689842,
+    "relative_gamma_power_std": 0.058705144506335696,
+    "peak_frequency_std": 1.2804345168197506,
+    "coherence_std": 0.047841857286980566,
+    "n_sessions_used": 8
+  },
+  "per_probe_lfp_metrics": [
+    {
+      "peak_frequency_hz": 50.24229495940572,
+      "gamma_band_power": 7.517466729454637e-10,
+      "relative_gamma_power": 0.07536917410187972,
+      "gamma_coherence_hippo_vis": 0.1567721228814901,
+      "ecephys_session_id": 1061238668,
+      "hip_probe": "probeA",
+      "vis_probe": "probeB",
+      "hip_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1061238668/probe_probeA_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "DG",
+          "ProS",
+          "SUB"
+        ]
+      },
+      "vis_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1061238668/probe_probeB_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "VISpm"
+        ]
+      }
+    },
+    {
+      "peak_frequency_hz": 49.21946169712938,
+      "gamma_band_power": 1.0122414370035527e-09,
+      "relative_gamma_power": 0.09573633821274413,
+      "gamma_coherence_hippo_vis": 0.021549527791496485,
+      "ecephys_session_id": 1084427055,
+      "hip_probe": "probeD",
+      "vis_probe": "probeB",
+      "hip_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1084427055/probe_probeD_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "CA3"
+        ]
+      },
+      "vis_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1084427055/probe_probeB_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "VISpm"
+        ]
+      }
+    },
+    {
+      "peak_frequency_hz": 49.21299413494255,
+      "gamma_band_power": 6.228006137305068e-10,
+      "relative_gamma_power": 0.05543024520437934,
+      "gamma_coherence_hippo_vis": 0.11217559214242409,
+      "ecephys_session_id": 1086410738,
+      "hip_probe": "probeA",
+      "vis_probe": "probeB",
+      "hip_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1086410738/probe_probeA_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "DG",
+          "ProS",
+          "SUB"
+        ]
+      },
+      "vis_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1086410738/probe_probeB_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "VISpm"
+        ]
+      }
+    },
+    {
+      "peak_frequency_hz": 50.40446605031894,
+      "gamma_band_power": 3.473629180273861e-09,
+      "relative_gamma_power": 0.13015230809347536,
+      "gamma_coherence_hippo_vis": 0.0209899741241258,
+      "ecephys_session_id": 1098119201,
+      "hip_probe": "probeD",
+      "vis_probe": "probeB",
+      "hip_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1098119201/probe_probeD_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "CA3"
+        ]
+      },
+      "vis_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1098119201/probe_probeB_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "VISpm"
+        ]
+      }
+    },
+    {
+      "peak_frequency_hz": 50.29243648325965,
+      "gamma_band_power": 1.5939700086023876e-09,
+      "relative_gamma_power": 0.06446677208244152,
+      "gamma_coherence_hippo_vis": 0.042921601764126655,
+      "ecephys_session_id": 1115086689,
+      "hip_probe": "probeA",
+      "vis_probe": "probeB",
+      "hip_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1115086689/probe_probeA_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "DG",
+          "ProS"
+        ]
+      },
+      "vis_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1115086689/probe_probeB_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "VISpm"
+        ]
+      }
+    },
+    {
+      "peak_frequency_hz": 51.449910024089135,
+      "gamma_band_power": 1.237763194974988e-09,
+      "relative_gamma_power": 0.14564091689523043,
+      "gamma_coherence_hippo_vis": 0.02382672636978507,
+      "ecephys_session_id": 1120251466,
+      "hip_probe": "probeD",
+      "vis_probe": "probeB",
+      "hip_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1120251466/probe_probeD_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "DG"
+        ]
+      },
+      "vis_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1120251466/probe_probeB_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "VISpm"
+        ]
+      }
+    },
+    {
+      "peak_frequency_hz": 52.40441947616207,
+      "gamma_band_power": 1.47936287436645e-09,
+      "relative_gamma_power": 0.1164096806711306,
+      "gamma_coherence_hippo_vis": 0.0370461898692563,
+      "ecephys_session_id": 1139846596,
+      "hip_probe": "probeD",
+      "vis_probe": "probeB",
+      "hip_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1139846596/probe_probeD_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "DG"
+        ]
+      },
+      "vis_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1139846596/probe_probeB_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "VISpm"
+        ]
+      }
+    },
+    {
+      "peak_frequency_hz": 52.89464083523654,
+      "gamma_band_power": 1.9189889151449597e-09,
+      "relative_gamma_power": 0.2505720474339062,
+      "gamma_coherence_hippo_vis": 0.023877571747583582,
+      "ecephys_session_id": 1044389060,
+      "hip_probe": "probeD",
+      "vis_probe": "probeB",
+      "hip_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1044389060/probe_probeD_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "CA3"
+        ]
+      },
+      "vis_meta": {
+        "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/behavior_ecephys_sessions/1044389060/probe_probeB_lfp.nwb",
+        "n_channels_used": 8,
+        "window_sec": 60.0,
+        "structures": [
+          "VISpm"
+        ]
+      }
+    }
+  ],
+  "healthy_params_path": "G:\\Alzheimers Dementia - Digital Twin\\models\\healthy_baseline_model_params.json",
+  "ad_params_path": "G:\\Alzheimers Dementia - Digital Twin\\models\\ad_digital_twin_params.json",
+  "notes": [
+    "gamma_peak_frequency is the mean power-weighted spectral centroid (30\u201380 Hz) of hippocampal probe LFPs.",
+    "hippo_cortex_coherence is mean gamma-band magnitude-squared coherence between a hippocampal probe and a visual-cortical probe in the same session.",
+    "gamma_power is normalized to 1.0 for the healthy reference; AD applies literature reduction factors from ad_pathology_parameters.json.",
+    "Unit counts and PV tallies are regenerated from local units.csv (quality==good; PV = waveform_duration <= 0.4 ms in hippocampus)."
+  ]
+}

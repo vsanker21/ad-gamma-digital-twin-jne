@@ -1,0 +1,70 @@
+{
+  "publisher_file": "G:\\Alzheimers Dementia - Digital Twin\\Journal of Computational Neuroscience\\modeling_materials\\data\\publisher_checks\\41467_2019_13260_MOESM4_ESM.xlsx",
+  "our_file": "G:\\Alzheimers Dementia - Digital Twin\\Journal of Computational Neuroscience\\modeling_materials\\data\\etter_2019_moesm4_fig2n_raw.csv",
+  "n_publisher_rows": 10,
+  "n_our_rows": 10,
+  "exact_match": true,
+  "mismatches": [],
+  "publisher_rows": [
+    {
+      "mouse": 177,
+      "r10": 8.82,
+      "r40": 8.86,
+      "r80": 3.46
+    },
+    {
+      "mouse": 181,
+      "r10": 17.7,
+      "r40": NaN,
+      "r80": NaN
+    },
+    {
+      "mouse": 183,
+      "r10": 26.8,
+      "r40": NaN,
+      "r80": NaN
+    },
+    {
+      "mouse": 184,
+      "r10": 2.99,
+      "r40": NaN,
+      "r80": NaN
+    },
+    {
+      "mouse": 236,
+      "r10": 16.2,
+      "r40": 12.5,
+      "r80": 4.37
+    },
+    {
+      "mouse": 238,
+      "r10": 9.4,
+      "r40": 9.92,
+      "r80": 8.63
+    },
+    {
+      "mouse": 255,
+      "r10": 4.92,
+      "r40": 3.44,
+      "r80": 1.32
+    },
+    {
+      "mouse": 333,
+      "r10": 2.29,
+      "r40": 14.9,
+      "r80": 4.77
+    },
+    {
+      "mouse": 334,
+      "r10": 5.97,
+      "r40": 2.28,
+      "r80": 1.48
+    },
+    {
+      "mouse": 354,
+      "r10": 10.8,
+      "r40": 5.28,
+      "r80": 1.38
+    }
+  ]
+}

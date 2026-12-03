@@ -1,0 +1,16 @@
+{
+  "n_cortical_neurons": 96557,
+  "n_hippocampal_neurons": 65514,
+  "n_pv_interneurons": 12947,
+  "perforant_path_weight": 1.0,
+  "cortical_excitatory_weight": 1.0,
+  "pv_inhibitory_weight": 1.0,
+  "excitation_strength": 1.0,
+  "inhibition_strength": 1.0,
+  "ei_ratio": 4.0,
+  "gamma_peak_frequency": 50.765077957567996,
+  "gamma_power": 1.0,
+  "hippo_cortex_coherence": 0.054894913336286016,
+  "cortical_to_hippo_connectivity": 0.3,
+  "local_recurrent_connectivity": 0.2
+}

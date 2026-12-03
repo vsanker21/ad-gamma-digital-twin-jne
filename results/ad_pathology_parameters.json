@@ -1,0 +1,11 @@
+{
+  "pv_interneuron_excitability_reduction": 0.3,
+  "gamma_power_reduction": 0.4,
+  "perforant_path_synaptic_reduction": 0.25,
+  "ei_balance_shift": 0.15,
+  "optimal_stimulation_frequency": 40.0,
+  "baseline_gamma_peak": 35.0,
+  "hippocampal_cortical_synchrony_reduction": 0.35,
+  "theta_gamma_coupling_reduction": 0.3,
+  "network_connectivity_loss": 0.2
+}
