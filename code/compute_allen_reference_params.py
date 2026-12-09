@@ -2,11 +2,17 @@
 Regenerate Allen-derived digital-twin reference parameters from local unit tables
 and streamed Visual Behavior – Neuropixels probe LFP NWBs.
 
-Writes:
+Writes (under repository root models/):
   models/healthy_baseline_model_params.json
   models/ad_digital_twin_params.json
   models/allen_reference_provenance.json
   models/healthy_vs_ad_comparison.csv
+
+Terminology:
+  - gamma_peak_frequency in JSON is a power-weighted 30–80 Hz LFP spectral centroid,
+    not a parametric spectral peak fit.
+  - n_pv_interneurons counts narrow-waveform hippocampal units (waveform_duration ≤ 0.4 ms),
+    a putative fast-spiking proxy, not molecularly identified PV cells.
 """
 
 from __future__ import annotations
@@ -28,10 +34,25 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "datasets" / "allen_neuropixels"
-OUTPUT_DIR = BASE_DIR / "models"
-OUTPUT_DIR.mkdir(exist_ok=True)
+
+def resolve_project_paths(script_file: Path) -> Tuple[Path, Path, Path]:
+    """Return (repo_root, datasets/allen_neuropixels, models) for root or code/ layouts."""
+    here = script_file.resolve().parent
+    candidates = [here.parent, here, here.parent.parent] if here.name == "code" else [here, here.parent]
+    for root in candidates:
+        data = root / "datasets" / "allen_neuropixels"
+        models = root / "models"
+        if data.is_dir() or models.is_dir() or (root / "units.csv").exists():
+            if not data.is_dir() and (root / "units.csv").exists():
+                data = root
+            models.mkdir(exist_ok=True)
+            return root, data, models
+    models = here / "models"
+    models.mkdir(exist_ok=True)
+    return here, here / "datasets" / "allen_neuropixels", models
+
+
+BASE_DIR, DATA_DIR, OUTPUT_DIR = resolve_project_paths(Path(__file__))
 
 HIPPO_EXACT = {"CA1", "CA2", "CA3", "DG", "SUB", "Sub", "ProS"}
 VIS_PREFIXES = ("VISp", "VISl", "VISal", "VISam", "VISpm", "VISrl")

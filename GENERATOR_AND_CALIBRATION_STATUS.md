@@ -1,65 +1,46 @@
 # Generator and Allen calibration status
 
-## Generator — RESTORED AND RUNNABLE
+## Synthetic generator (reconstructed, runnable)
 
-The historical file `phase2_virtual_clinical_trial.py` was binary-corrupted (not UTF-8 source). It has been replaced with a **reconstructed runnable implementation** that restores the attested API:
+`code/phase2_virtual_clinical_trial.py` is a **synthetic signal-level model** with **prespecified** frequency-response kernels:
 
-```text
-VirtualClinicalTrial(ad_params).run_parameter_sweep(frequencies, duty_cycles, targets=["PV"])
-```
+| Kernel | Center | Width (σ) | Gain | Role |
+|---|---:|---:|---:|---|
+| Lagged association | 28 Hz | 6.0 Hz | 0.35 | Delayed cortico–hippocampal copy |
+| PAC nesting | 42 Hz | 4.5 Hz | 0.55 | Theta-phase × gamma-amplitude structure |
+| JSON gamma centroid | from params | 14 Hz | 0.20 | Weak AD-centroid term |
 
-| Item | Location |
-|---|---|
-| Project generator | `phase2_virtual_clinical_trial.py` (project root) |
-| Review-package copy | `modeling_materials/code/phase2_virtual_clinical_trial.py` |
-| Corrupted original (backup) | `phase2_virtual_clinical_trial.py.CORRUPTED_BINARY.bak` |
-| Regenerated grid | `phase2_results/parameter_sweep_full_grid.csv` |
-| Pre-reconstruction archive | `phase2_results/parameter_sweep_full_grid_ARCHIVED_PRE_RECONSTRUCTION.csv` |
+**Claim:** scored preferences near these centers are readouts of the kernels + scoring rule, not independently discovered optima. Reconstruction does **not** establish how any historical table was produced.
 
-### Pipeline
+### Coupling measure
 
-1. `OptogeneticStimulationSimulator` — pulse train + cortical/hippocampal signal responses using AD JSON scales  
-2. `GrangerCausalityAnalyzer` — lagged-correlation GC proxy (both directions)  
-3. `PhaseAmplitudeCouplingAnalyzer` — Tort MI (theta phase × gamma amplitude, 20 phase bins)  
-4. Restoration score = `0.2 * gc_total + 0.3 * pac_modulation_index` (+ zero gamma/coherence terms), matching the algebraic identity of the archived score column  
+Softmapped max-|r| **lagged Pearson** scores (legacy CSV columns `gc_*`). **Not** Granger causality; **not** directed information flow.
 
-### How to regenerate
+### Unimplemented components
 
-```bash
-python phase2_virtual_clinical_trial.py
-```
+`gamma_restoration` and `coherence_restoration` are explicitly set to **0** every condition (unimplemented), not measured restoration.
 
-Uses `models/ad_digital_twin_params.json`, seed 42, frequencies 20–80 Hz step 2, duty cycles 0.3/0.5/0.7.
+### Regenerated grid (seed 42)
 
-### Regenerated vs older archived table
-
-The reconstruction is **not a bit-identical replay** of the corrupted source. It is a documented rebuild of the intended signal-level pipeline. After regeneration (seed 42):
-
-- Equal-usable score (½ z(GC)+½ z(PAC)) optimum ≈ **42 Hz**
-- GC-only optimum ≈ **28–30 Hz** (adjacent 2 Hz nodes)
-
-Keep `parameter_sweep_full_grid_ARCHIVED_PRE_RECONSTRUCTION.csv` for provenance comparison.
-
-## Allen calibration — regenerated from Neuropixels
-
-Allen JSON fields are **regenerable**, not placeholders:
+- Equal-weight lagged-corr + PAC: **42 Hz / duty 0.7**
+- Lagged-corr only: **30 Hz / duty 0.7**
 
 ```bash
-python compute_allen_reference_params.py
+python code/phase2_virtual_clinical_trial.py
 ```
 
-| Output | Contents |
+## Allen JSON regeneration
+
+```bash
+python code/compute_allen_reference_params.py
+```
+
+| Field | Meaning |
 |---|---|
-| `models/healthy_baseline_model_params.json` | Unit counts + LFP-derived gamma/coherence scales |
-| `models/ad_digital_twin_params.json` | Healthy params after literature AD pathology shifts |
-| `models/allen_reference_provenance.json` | Per-session LFP metrics, URLs, method notes |
+| Unit counts | Measured good-unit tallies |
+| `n_pv_interneurons` | Narrow-waveform FS **proxy** (not molecular PV) |
+| `gamma_peak_frequency` | Power-weighted **30–80 Hz spectral centroid** |
+| `hippo_cortex_coherence` | Measured gamma-band MSC (cross-probe) |
+| AD shifts | Literature-curated assumptions |
 
-### Method
-
-1. **Unit tallies** from local `datasets/allen_neuropixels/units.csv` (`quality==good`): visual cortex (`VIS*`), hippocampus (`CA*`, `DG*`, `SUB`, `ProS`), PV proxy (`waveform_duration ≤ 0.4 ms` in hippocampus).
-2. **Gamma peak** — power-weighted spectral centroid (30–80 Hz) of streamed hippocampal probe LFP (Allen S3 `probe_*_lfp.nwb` via `remfile`; 60 s mid-recording window).
-3. **Hippo–cortex coherence** — mean gamma-band magnitude-squared coherence between a hippocampal probe and a visual-cortical probe in the same session.
-4. **Gamma power** — normalized to 1.0 for the healthy reference; AD applies `ad_pathology_parameters.json` reduction factors.
-5. Phase-1 (`phase1_digital_twin_construction.py`) calls the same regenerator instead of hardcoded gamma values.
-
-The phase-2 generator **loads** these JSON scales; recompute them with `compute_allen_reference_params.py` whenever the Allen tables/LFPs should be refreshed, then re-run the sweep.
+See `INPUT_MANIFEST.md` for fresh-checkout paths (`models/` and `datasets/` at repo root; scripts under `code/`).
